@@ -1,6 +1,6 @@
 package unidad_9;
 
-public record RecordEstudiante(String nombre, double nota) {
+public record RecordEstudiante(String nombre, int cedula, double nota) {
     public RecordEstudiante{
         if (nombre== null || nombre.isBlank()){
             throw new IllegalArgumentException("El nombre es obligatorio.");
