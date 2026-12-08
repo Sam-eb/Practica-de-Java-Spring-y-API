@@ -1,5 +1,7 @@
 package unidad_6;
 
+import unidad_11.SaldoInsuficienteException;
+
 public class CuentaBancaria {
     private String titular;
     private double saldo;
@@ -15,7 +17,7 @@ public class CuentaBancaria {
     }
 
     public void retirar(double monto){
-        if (monto > this.saldo) throw new IllegalArgumentException("Saldo insuficiente");
+        if (monto > this.saldo) throw new SaldoInsuficienteException(this.saldo,monto);
         this.saldo -= monto;
     }
 
